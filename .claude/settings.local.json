@@ -1,0 +1,21 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(xxd)",
+      "Bash(php -v)",
+      "Bash(composer -V)",
+      "Bash(mysql --version)",
+      "Bash(npm -v)",
+      "PowerShell($tools = 'php','composer','mysql','mysqld','node','npm','docker'; foreach \\($t in $tools\\) { $c = Get-Command $t -ErrorAction SilentlyContinue; if \\($c\\) { \"{0}: {1}\" -f $t, $c.Source } else { \"{0}: NOT FOUND\" -f $t } })",
+      "PowerShell(winget install *)",
+      "PowerShell(winget search *)",
+      "Bash(ls app/Providers/Filament/)",
+      "Bash(head -40 app/Providers/Filament/AdminPanelProvider.php)",
+      "Bash(cat resources/js/app.js)",
+      "Bash(cat resources/js/bootstrap.js)",
+      "Bash(cat tailwind.config.js)",
+      "Bash(cat postcss.config.js)",
+      "Bash(ls -la public/build/assets/*.css)"
+    ]
+  }
+}
