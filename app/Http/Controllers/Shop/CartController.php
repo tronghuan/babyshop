@@ -101,7 +101,7 @@ class CartController extends Controller
                 'variant' => $i->variant?->name,
                 'quantity' => $i->quantity,
                 'price_formatted' => number_format($i->price, 0, ',', '.') . ' ₫',
-                'image' => $i->product?->cover_image ? asset('storage/' . $i->product->cover_image) : null,
+                'image' => $i->product?->cover_image_url,
                 'url' => $i->product ? route('shop.product', $i->product->slug) : '#',
             ]),
         ];

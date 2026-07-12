@@ -74,6 +74,17 @@ class Product extends Model
         return $query->where('is_active', true);
     }
 
+    /** URL ảnh bìa — hỗ trợ cả URL đầy đủ (Unsplash/CDN) lẫn path lưu trong storage. */
+    public function getCoverImageUrlAttribute(): string
+    {
+        if (! $this->cover_image) {
+            return 'https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?w=400&h=400&fit=crop&auto=format';
+        }
+        return str_starts_with($this->cover_image, 'http')
+            ? $this->cover_image
+            : asset('storage/' . $this->cover_image);
+    }
+
     /** Giá flash sale đang áp cho sản phẩm (cấp sản phẩm), hoặc null. */
     public function getFlashPriceAttribute(): ?float
     {

@@ -14,6 +14,12 @@ class ShopSeeder extends Seeder
 {
     public function run(): void
     {
+        // Bỏ qua nếu đã có sản phẩm — dùng migrate:fresh --seed để seed lại từ đầu
+        if (Product::exists()) {
+            $this->command?->info('ShopSeeder: đã có sản phẩm trong DB, bỏ qua.');
+            return;
+        }
+
         // ----- Phương thức vận chuyển -----
         foreach ([
             ['name' => 'Giao hàng tiêu chuẩn', 'code' => 'standard', 'base_fee' => 30000, 'description' => '2-4 ngày', 'sort_order' => 1],
@@ -39,7 +45,33 @@ class ShopSeeder extends Seeder
             'is_active' => true,
         ]));
 
+        // ----- Ảnh sản phẩm theo danh mục (Unsplash CDN, hotlinkable) -----
+        $categoryImages = [
+            'ta-bim'         => ['1584464491033-06628f3a6b7b', '1515488042361-ee00e0ddd4e4', '1544367567-0f2fcb009e0b'],
+            'khan-uot'       => ['1559757148-5c350d0d3c56', '1590534247854-e97d5e3feef6', '1617897903246-719242758050'],
+            'binh-sua-num-ti'=> ['1607453998774-d533f65dac99', '1620799140408-edc6dcb6d633', '1519689680058-324335c77eba'],
+            'sua-cong-thuc'  => ['1594824476967-48c8b964273f', '1476275466078-4007374efbbe', '1555252333-9f8e92e65df9'],
+            'bot-an-dam'     => ['1563720360172-67b8f3dce741', '1558618666-fcd25c85cd64', '1556742049-0cfed4f6a45d'],
+            'ghe-an-dam'     => ['1604480197380-cc15a5c4ddd7', '1491013516836-7db643ee125a', '1611348524140-53c9a25263d6'],
+            'quan-ao-be-trai'=> ['1605559424843-9e4c228bf1c2', '1515488042361-ee00e0ddd4e4', '1584464491033-06628f3a6b7b'],
+            'quan-ao-be-gai' => ['1590534247854-e97d5e3feef6', '1617897903246-719242758050', '1544367567-0f2fcb009e0b'],
+            'giay-dep'       => ['1559757148-5c350d0d3c56', '1607453998774-d533f65dac99', '1620799140408-edc6dcb6d633'],
+            'do-choi-giao-duc'=> ['1555252333-9f8e92e65df9', '1519689680058-324335c77eba', '1594824476967-48c8b964273f'],
+            'thu-bong'       => ['1476275466078-4007374efbbe', '1563720360172-67b8f3dce741', '1558618666-fcd25c85cd64'],
+            'xe-xuc-xac'     => ['1556742049-0cfed4f6a45d', '1491013516836-7db643ee125a', '1605559424843-9e4c228bf1c2'],
+            'sua-tam-dau-goi'=> ['1611348524140-53c9a25263d6', '1584464491033-06628f3a6b7b', '1515488042361-ee00e0ddd4e4'],
+            'kem-chong-ham'  => ['1590534247854-e97d5e3feef6', '1559757148-5c350d0d3c56', '1544367567-0f2fcb009e0b'],
+            'nhiet-ke'       => ['1604480197380-cc15a5c4ddd7', '1617897903246-719242758050', '1620799140408-edc6dcb6d633'],
+        ];
+
         // ----- Danh mục đa cấp -----
+        $categoryCovers = [
+            'Đồ dùng sơ sinh' => '1584464491033-06628f3a6b7b',
+            'Sữa & Ăn dặm'   => '1563720360172-67b8f3dce741',
+            'Thời trang bé'   => '1605559424843-9e4c228bf1c2',
+            'Đồ chơi'         => '1555252333-9f8e92e65df9',
+            'Chăm sóc bé'     => '1611348524140-53c9a25263d6',
+        ];
         $tree = [
             'Đồ dùng sơ sinh' => ['Tã & Bỉm', 'Khăn ướt', 'Bình sữa & Núm ti'],
             'Sữa & Ăn dặm' => ['Sữa công thức', 'Bột ăn dặm', 'Ghế ăn dặm'],
@@ -51,9 +83,11 @@ class ShopSeeder extends Seeder
         $leafCategories = collect();
         $rootOrder = 0;
         foreach ($tree as $rootName => $children) {
+            $rootImgId = $categoryCovers[$rootName] ?? null;
+            $rootImg = $rootImgId ? "https://images.unsplash.com/photo-{$rootImgId}?w=600&h=400&fit=crop&auto=format" : null;
             $root = Category::updateOrCreate(
                 ['slug' => Str::slug($rootName)],
-                ['name' => $rootName, 'sort_order' => $rootOrder++, 'is_active' => true]
+                ['name' => $rootName, 'image' => $rootImg, 'sort_order' => $rootOrder++, 'is_active' => true]
             );
             $childOrder = 0;
             foreach ($children as $childName) {
@@ -87,6 +121,10 @@ class ShopSeeder extends Seeder
                 $hasSale = random_int(0, 2) === 0;
                 $slug = Str::slug($baseName) . '-' . Str::lower(Str::random(4));
 
+                $imgs = $categoryImages[$category->slug] ?? ['1515488042361-ee00e0ddd4e4'];
+                $imgId = $imgs[$i % count($imgs)];
+                $coverImage = "https://images.unsplash.com/photo-{$imgId}?w=400&h=400&fit=crop&auto=format";
+
                 $product = Product::create([
                     'category_id' => $category->id,
                     'brand_id' => $brand->id,
@@ -94,6 +132,7 @@ class ShopSeeder extends Seeder
                     'name' => $baseName,
                     'slug' => $slug,
                     'sku' => 'SP' . str_pad((string) $counter, 5, '0', STR_PAD_LEFT),
+                    'cover_image' => $coverImage,
                     'short_description' => 'Sản phẩm chính hãng ' . $brand->name . ', an toàn cho bé.',
                     'description' => '<p>Mô tả chi tiết cho <strong>' . e($baseName) . '</strong>. Chất liệu an toàn, đạt chuẩn kiểm định, phù hợp cho làn da nhạy cảm của bé.</p><ul><li>Thương hiệu: ' . $brand->name . '</li><li>Chính hãng, đầy đủ tem nhãn</li></ul>',
                     'price' => $price,

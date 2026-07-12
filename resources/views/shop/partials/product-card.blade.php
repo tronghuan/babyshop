@@ -2,7 +2,7 @@
 <div class="group bg-white rounded-2xl border border-gray-100 overflow-hidden hover:shadow-md transition">
     <a href="{{ route('shop.product', $product->slug) }}" class="block relative">
         <div class="aspect-square bg-gray-50 overflow-hidden">
-            <img src="{{ $product->cover_image ? asset('storage/'.$product->cover_image) : 'https://placehold.co/400x400?text=%F0%9F%8D%BC' }}"
+            <img src="{{ $product->cover_image_url }}"
                  alt="{{ $product->name }}"
                  class="w-full h-full object-cover group-hover:scale-105 transition">
         </div>

@@ -30,7 +30,7 @@
                     </template>
                     <template x-for="p in results" :key="p.url">
                         <a :href="p.url" class="flex items-center gap-3 px-4 py-2 hover:bg-pink-50">
-                            <img :src="p.image || 'https://placehold.co/40x40?text=%F0%9F%8D%BC'" class="w-10 h-10 rounded object-cover bg-gray-100" alt="">
+                            <img :src="p.image" class="w-10 h-10 rounded object-cover bg-gray-100" alt="">
                             <div class="min-w-0">
                                 <div class="text-sm text-gray-800 truncate" x-text="p.name"></div>
                                 <div class="text-xs text-pink-500 font-semibold" x-text="p.price_formatted"></div>
@@ -82,7 +82,7 @@
                             </template>
                             <template x-for="it in items" :key="it.id">
                                 <a :href="it.url" class="flex gap-3 px-3 py-2 hover:bg-pink-50">
-                                    <img :src="it.image || 'https://placehold.co/48x48?text=%F0%9F%8D%BC'" class="w-12 h-12 rounded object-cover bg-gray-100" alt="">
+                                    <img :src="it.image" class="w-12 h-12 rounded object-cover bg-gray-100" alt="">
                                     <div class="flex-1 min-w-0">
                                         <div class="text-sm truncate" x-text="it.name"></div>
                                         <div class="text-xs text-gray-400" x-text="(it.variant ? it.variant + ' · ' : '') + 'SL ' + it.quantity"></div>

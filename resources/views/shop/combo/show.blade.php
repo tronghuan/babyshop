@@ -13,7 +13,7 @@
 
     <div class="grid md:grid-cols-2 gap-8">
         <div class="aspect-square bg-white rounded-2xl border border-gray-100 overflow-hidden">
-            <img src="{{ $combo->image ? asset('storage/'.$combo->image) : 'https://placehold.co/600x600?text=Combo' }}" class="w-full h-full object-cover" alt="{{ $combo->name }}">
+            <img src="{{ $combo->image ? asset('storage/'.$combo->image) : 'https://images.unsplash.com/photo-1555252333-9f8e92e65df9?w=600&h=600&fit=crop&auto=format' }}" class="w-full h-full object-cover" alt="{{ $combo->name }}">
         </div>
         <div>
             <h1 class="text-2xl font-bold text-gray-800">{{ $combo->name }}</h1>
@@ -25,7 +25,7 @@
                     @foreach ($combo->items as $item)
                         @continue(!$item->product)
                         <div class="flex items-center gap-3 text-sm">
-                            <img src="{{ $item->product->cover_image ? asset('storage/'.$item->product->cover_image) : 'https://placehold.co/40x40?text=%F0%9F%8D%BC' }}" class="w-10 h-10 rounded object-cover bg-white" alt="">
+                            <img src="{{ $item->product->cover_image_url }}" class="w-10 h-10 rounded object-cover bg-white" alt="">
                             <a href="{{ route('shop.product', $item->product->slug) }}" class="flex-1 hover:text-pink-500">{{ $item->product->name }} @if($item->variant)<span class="text-gray-400">({{ $item->variant->name }})</span>@endif</a>
                             <span class="text-gray-400">× {{ $item->quantity }}</span>
                         </div>

@@ -81,7 +81,7 @@
                 @foreach ($related as $rel)
                     <a href="{{ route('shop.blog.show', $rel->slug) }}" class="bg-white rounded-xl border border-gray-100 overflow-hidden hover:shadow-md transition">
                         <div class="aspect-[16/9] bg-gray-50 overflow-hidden">
-                            <img src="{{ $rel->cover_image ? asset('storage/'.$rel->cover_image) : 'https://placehold.co/320x180?text=%F0%9F%93%9D' }}" class="w-full h-full object-cover" alt="">
+                            <img src="{{ $rel->cover_image ? asset('storage/'.$rel->cover_image) : 'https://images.unsplash.com/photo-1476275466078-4007374efbbe?w=320&h=180&fit=crop&auto=format' }}" class="w-full h-full object-cover" alt="">
                         </div>
                         <div class="p-3 text-sm font-medium text-gray-700 line-clamp-2">{{ $rel->title }}</div>
                     </a>

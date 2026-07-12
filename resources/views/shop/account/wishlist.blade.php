@@ -20,7 +20,7 @@
                             @continue(!$item->product)
                             <div class="bg-white rounded-2xl border border-gray-100 p-3 flex gap-3">
                                 <a href="{{ route('shop.product', $item->product->slug) }}" class="w-20 h-20 rounded-lg bg-gray-50 overflow-hidden shrink-0">
-                                    <img src="{{ $item->product->cover_image ? asset('storage/'.$item->product->cover_image) : 'https://placehold.co/80x80?text=%F0%9F%8D%BC' }}" class="w-full h-full object-cover" alt="">
+                                    <img src="{{ $item->product->cover_image_url }}" class="w-full h-full object-cover" alt="">
                                 </a>
                                 <div class="flex-1 min-w-0">
                                     <a href="{{ route('shop.product', $item->product->slug) }}" class="text-sm font-medium text-gray-700 line-clamp-2 hover:text-pink-500">{{ $item->product->name }}</a>

@@ -2,6 +2,24 @@
     <!-- Session Status -->
     <x-auth-session-status class="mb-4" :status="session('status')" />
 
+    {{-- Quick-fill buttons for dev/demo --}}
+    <div class="mb-5 p-3 bg-amber-50 border border-amber-200 rounded-xl">
+        <p class="text-xs text-amber-700 font-semibold mb-2">⚡ Đăng nhập nhanh (demo)</p>
+        <div class="flex gap-2">
+            <button type="button"
+                onclick="document.getElementById('email').value='admin@babyshop.vn'; document.getElementById('password').value='password';"
+                class="flex-1 text-xs bg-red-500 hover:bg-red-600 text-white rounded-lg py-1.5 px-2 transition">
+                🔑 Admin
+            </button>
+            <button type="button"
+                onclick="document.getElementById('email').value='khach@babyshop.vn'; document.getElementById('password').value='password';"
+                class="flex-1 text-xs bg-sky-500 hover:bg-sky-600 text-white rounded-lg py-1.5 px-2 transition">
+                👤 Khách hàng
+            </button>
+        </div>
+        <p class="text-[10px] text-amber-600 mt-1.5">Password: <code class="font-mono bg-amber-100 px-1 rounded">password</code></p>
+    </div>
+
     <form method="POST" action="{{ route('login') }}">
         @csrf
 

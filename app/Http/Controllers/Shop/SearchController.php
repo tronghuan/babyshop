@@ -26,7 +26,7 @@ class SearchController extends Controller
             'products' => $products->map(fn (Product $p) => [
                 'name' => $p->name,
                 'url' => route('shop.product', $p->slug),
-                'image' => $p->cover_image ? asset('storage/' . $p->cover_image) : null,
+                'image' => $p->cover_image_url,
                 'price' => $p->effective_price,
                 'price_formatted' => number_format($p->effective_price, 0, ',', '.') . ' ₫',
             ]),

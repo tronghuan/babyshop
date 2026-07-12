@@ -46,8 +46,10 @@ COPY . .
 # Copy built frontend assets from node stage
 COPY --from=node-builder /app/public/build ./public/build
 
-# Regenerate package discovery (clears stale bootstrap/cache/packages.php)
-RUN php artisan package:discover --ansi
+# Create temp .env for build-time artisan commands (.env is excluded by .dockerignore)
+RUN cp .env.example .env \
+    && php artisan package:discover --ansi \
+    && rm .env
 
 # Configure Apache to serve Laravel from /public
 RUN echo '<VirtualHost *:80>\n\

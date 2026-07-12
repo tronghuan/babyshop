@@ -17,7 +17,7 @@
                 @foreach ($cart->items as $item)
                     <div class="bg-white rounded-2xl border border-gray-100 p-4 flex gap-4">
                         <a href="{{ $item->product ? route('shop.product', $item->product->slug) : '#' }}" class="shrink-0">
-                            <img src="{{ $item->product?->cover_image ? asset('storage/'.$item->product->cover_image) : 'https://placehold.co/80x80?text=%F0%9F%8D%BC' }}"
+                            <img src="{{ $item->product?->cover_image_url ?? 'https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?w=80&h=80&fit=crop&auto=format' }}"
                                  class="w-20 h-20 rounded-lg object-cover bg-gray-50" alt="">
                         </a>
                         <div class="flex-1 min-w-0">

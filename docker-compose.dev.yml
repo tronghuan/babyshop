@@ -1,0 +1,34 @@
+# Development override — run with:
+#   docker compose -f docker-compose.yml -f docker-compose.dev.yml up -d
+#
+# Vite hot-reload:  docker compose -f docker-compose.yml -f docker-compose.dev.yml run --rm vite
+# Artisan command:  docker exec babyshop_app php artisan <command>
+# Queue worker:     docker exec babyshop_app php artisan queue:listen --tries=1 --timeout=0
+
+services:
+  app:
+    environment:
+      APP_ENV: local
+      APP_DEBUG: "true"
+    volumes:
+      - storage_data:/var/www/html/storage
+      - sqlite_data:/var/www/html/database
+      # Mount source for live edits (PHP files, views, routes, config)
+      - ./app:/var/www/html/app
+      - ./resources:/var/www/html/resources
+      - ./routes:/var/www/html/routes
+      - ./config:/var/www/html/config
+      - ./database/migrations:/var/www/html/database/migrations
+      - ./database/seeders:/var/www/html/database/seeders
+
+  vite:
+    image: node:22-alpine
+    container_name: babyshop_vite
+    working_dir: /app
+    volumes:
+      - .:/app
+    ports:
+      - "5173:5173"
+    command: sh -c "npm install && npm run dev -- --host 0.0.0.0"
+    networks:
+      - babyshop_network

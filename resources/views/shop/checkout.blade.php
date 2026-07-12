@@ -208,7 +208,7 @@
                 <div class="space-y-3 max-h-56 overflow-auto mb-4">
                     @foreach ($cart->items as $item)
                         <div class="flex gap-3 text-sm">
-                            <img src="{{ $item->product?->cover_image ? asset('storage/'.$item->product->cover_image) : 'https://placehold.co/48x48?text=%F0%9F%8D%BC' }}"
+                            <img src="{{ $item->product?->cover_image_url ?? 'https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?w=48&h=48&fit=crop&auto=format' }}"
                                  class="w-12 h-12 rounded object-cover bg-gray-50" alt="">
                             <div class="flex-1 min-w-0">
                                 <div class="truncate">{{ $item->product?->name }}</div>

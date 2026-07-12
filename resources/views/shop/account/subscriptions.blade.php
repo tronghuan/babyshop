@@ -17,7 +17,7 @@
                 <div class="space-y-3">
                     @foreach ($subscriptions as $sub)
                         <div class="bg-white rounded-2xl border border-gray-100 p-4 flex flex-wrap items-center gap-4">
-                            <img src="{{ $sub->product?->cover_image ? asset('storage/'.$sub->product->cover_image) : 'https://placehold.co/64x64?text=%F0%9F%8D%BC' }}" class="w-16 h-16 rounded-lg object-cover bg-gray-50" alt="">
+                            <img src="{{ $sub->product?->cover_image_url ?? 'https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?w=64&h=64&fit=crop&auto=format' }}" class="w-16 h-16 rounded-lg object-cover bg-gray-50" alt="">
                             <div class="flex-1 min-w-0">
                                 <a href="{{ $sub->product ? route('shop.product', $sub->product->slug) : '#' }}" class="font-medium text-gray-800 hover:text-pink-500">{{ $sub->product?->name }}</a>
                                 <div class="text-sm text-gray-500">

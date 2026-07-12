@@ -14,7 +14,7 @@
             @foreach ($combos as $combo)
                 <div class="bg-white rounded-2xl border border-gray-100 overflow-hidden flex flex-col">
                     <a href="{{ route('shop.combo.show', $combo->slug) }}" class="block aspect-[16/9] bg-gray-50 overflow-hidden relative">
-                        <img src="{{ $combo->image ? asset('storage/'.$combo->image) : 'https://placehold.co/480x270?text=Combo' }}" class="w-full h-full object-cover" alt="{{ $combo->name }}">
+                        <img src="{{ $combo->image ? asset('storage/'.$combo->image) : 'https://images.unsplash.com/photo-1555252333-9f8e92e65df9?w=480&h=270&fit=crop&auto=format' }}" class="w-full h-full object-cover" alt="{{ $combo->name }}">
                         @if ($combo->savings_percent > 0)
                             <span class="absolute top-2 left-2 bg-red-500 text-white text-xs font-semibold px-2 py-1 rounded-full">-{{ $combo->savings_percent }}%</span>
                         @endif

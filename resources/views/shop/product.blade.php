@@ -5,8 +5,8 @@
 @php
     $variants = $product->variants->where('is_active', true)->values();
     $gallery = $product->images->pluck('path')->map(fn($p) => asset('storage/'.$p))->values();
-    if ($product->cover_image) $gallery->prepend(asset('storage/'.$product->cover_image));
-    if ($gallery->isEmpty()) $gallery->push('https://placehold.co/600x600?text=%F0%9F%8D%BC');
+    if ($product->cover_image) $gallery->prepend($product->cover_image_url);
+    if ($gallery->isEmpty()) $gallery->push($product->cover_image_url);
 @endphp
 
 @section('content')
