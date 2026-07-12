@@ -22,7 +22,14 @@ if grep -q "^DB_CONNECTION=sqlite" /var/www/html/.env; then
 fi
 
 # Run migrations
-php artisan migrate --force
+# Set DB_FRESH_SEED=true in Dokploy env vars to reset + seed (first deploy / reset data)
+# Remove DB_FRESH_SEED after first run to avoid wiping data on every restart
+if [ "${DB_FRESH_SEED:-false}" = "true" ]; then
+    echo "[entrypoint] DB_FRESH_SEED=true → running migrate:fresh --seed"
+    php artisan migrate:fresh --seed --force
+else
+    php artisan migrate --force
+fi
 
 # Cache config/routes/views in production for performance
 if grep -q "^APP_ENV=production" /var/www/html/.env; then
