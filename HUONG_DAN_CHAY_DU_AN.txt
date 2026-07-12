@@ -1,0 +1,155 @@
+Hướng dẫn chạy dự án BabyShop
+Tổng quan
+BabyShop là ứng dụng thương mại điện tử bán đồ trẻ em, xây dựng bằng Laravel 13 + Filament 5 (admin panel) + Tailwind
+CSS + Alpine.js.
+Yêu cầu môi trường
+┌──────────┬─────────────────────┬───────────────────────────────────────────────────────────────────────────────┐
+│ Phần mềm │ Phiên bản tối thiểu │                                    Ghi chú                                    │
+├──────────┼─────────────────────┼───────────────────────────────────────────────────────────────────────────────┤
+│ PHP      │ 8.3+                │ Cần extension: pdo_sqlite, mbstring, openssl, tokenizer, xml, ctype, fileinfo │
+├──────────┼─────────────────────┼───────────────────────────────────────────────────────────────────────────────┤
+│ Composer │ 2.x                 │ Quản lý PHP packages                                                          │
+├──────────┼─────────────────────┼───────────────────────────────────────────────────────────────────────────────┤
+│ Node.js  │ 18+                 │ Cần cho Vite/Tailwind                                                         │
+├──────────┼─────────────────────┼───────────────────────────────────────────────────────────────────────────────┤
+│ npm      │ 9+                  │ Đi kèm với Node.js                                                            │
+├──────────┼─────────────────────┼───────────────────────────────────────────────────────────────────────────────┤
+│ SQLite   │ 3.x                 │ Mặc định cho dev (không cần cài riêng nếu PHP có pdo_sqlite)                  │
+└──────────┴─────────────────────┴───────────────────────────────────────────────────────────────────────────────┘
+▎ MySQL chỉ cần thiết cho production. Dev dùng SQLite đơn giản hơn.
+---
+Cài đặt lần đầu
+Bước 1 — Clone và cài PHP dependencies
+git clone <repo-url> babyshop
+cd babyshop
+composer install
+Bước 2 — Tạo file .env
+cp .env.example .env
+php --ini
+Lấy đường dẫn file php.ini và mở lên sau đó làm việc sau
+xóa dấu ; trước extension=openssl và thêm extension_dir = "ext"
+
+php -r "copy('https://getcomposer.org/installer', 'composer-setup.php');"
+php -r "if (hash_file('sha384', 'composer-setup.php') === 'c8b085408188070d5f52bcfe4ecfbee5f727afa458b2573b8eaaf77b3419b0bf2768dc67c86944da1544f06fa544fd47') { echo 'Installer verified'.PHP_EOL; } else { echo 'Installer corrupt'.PHP_EOL; unlink('composer-setup.php'); exit(1); }"
+php composer-setup.php
+php -r "unlink('composer-setup.php');"
+php artisan key:generate
+Bước 3 — Tạo SQLite database và migrate
+# Tạo file database
+touch database/database.sqlite
+# Chạy migrations (tạo tất cả tables)
+php artisan migrate
+Bước 4 — Cài Node dependencies và build assets
+npm install
+npm run build
+Bước 5 (tuỳ chọn) — Seed dữ liệu mẫu
+php artisan db:seed
+---
+Hoặc: Cài đặt một lệnh duy nhất
+composer run setup
+Lệnh này tự động chạy tất cả các bước trên (install, copy .env, key:generate, migrate, npm install, npm build).
+---
+Chạy môi trường development
+composer run dev
+Lệnh này khởi động 4 process song song:
+┌──────────────────────────┬────────────┬──────────────────────────────────────────────┐
+│         Process          │    Màu     │                  Chức năng                   │
+├──────────────────────────┼────────────┼──────────────────────────────────────────────┤
+│ php artisan serve        │ Xanh dương │ Web server tại http://localhost:8000         │
+├──────────────────────────┼────────────┼──────────────────────────────────────────────┤
+│ php artisan queue:listen │ Tím        │ Xử lý background jobs (email, notifications) │
+├──────────────────────────┼────────────┼──────────────────────────────────────────────┤
+│ php artisan pail         │ Đỏ hồng    │ Stream logs ra terminal real-time            │
+├──────────────────────────┼────────────┼──────────────────────────────────────────────┤
+│ npm run dev (Vite)       │ Cam        │ Hot reload CSS/JS                            │
+└──────────────────────────┴────────────┴──────────────────────────────────────────────┘
+Mở trình duyệt: http://localhost:8000
+Admin panel: http://localhost:8000/admin
+---
+Cấu hình .env quan trọng
+File .env mặc định đã hoạt động cho dev. Dưới đây là các biến cần biết:
+# === APP ===
+APP_NAME=BabyShop
+APP_ENV=local
+APP_DEBUG=true
+APP_URL=http://localhost
+# === DATABASE (mặc định SQLite, không cần thay đổi) ===
+DB_CONNECTION=sqlite
+# Nếu muốn dùng MySQL:
+# DB_CONNECTION=mysql
+# DB_HOST=127.0.0.1
+# DB_PORT=3306
+# DB_DATABASE=babyshop
+# DB_USERNAME=root
+# DB_PASSWORD=your_password
+# === MAIL (mặc định ghi ra log, không cần mail server) ===
+MAIL_MAILER=log   # Email sẽ xuất hiện trong storage/logs/laravel.log
+# === PAYMENT (mặc định dùng mock, không cần credentials thật) ===
+# VNPAY_TMN_CODE=
+# VNPAY_HASH_SECRET=
+# === SHIPPING (mặc định dùng mock) ===
+# GHN_TOKEN=
+# GHTK_TOKEN=
+# === AI CHATBOT (tuỳ chọn — bỏ trống sẽ dùng mock heuristic) ===
+# ANTHROPIC_API_KEY=sk-ant-...
+# === SOCIAL LOGIN (tuỳ chọn) ===
+# GOOGLE_CLIENT_ID=
+# GOOGLE_CLIENT_SECRET=
+# FACEBOOK_CLIENT_ID=
+# FACEBOOK_CLIENT_SECRET=
+---
+Cấu hình MySQL (cho production hoặc nếu muốn)
+1. Tạo database:
+CREATE DATABASE babyshop CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+2. Cập nhật .env:
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=babyshop
+DB_USERNAME=root
+DB_PASSWORD=your_password
+3. Chạy lại migrate:
+php artisan migrate
+---
+Các lệnh hữu ích
+# Chạy tests
+composer run test
+# Xem logs
+php artisan pail
+# Clear cache khi thay đổi config
+php artisan config:clear
+php artisan cache:clear
+# Chạy scheduled tasks thủ công (cron jobs)
+php artisan schedule:run
+# Xem tất cả routes
+php artisan route:list
+# Tạo admin user (nếu seeder không tạo)
+php artisan tinker
+# >>> \App\Models\User::factory()->create(['email' => 'admin@example.com', 'password' => bcrypt('password')])
+---
+Tích hợp tuỳ chọn (để mở khoá tính năng thật)
+┌─────────────────────┬────────────────────────────────────────────┐
+│      Tính năng      │             Biến ENV cần thêm              │
+├─────────────────────┼────────────────────────────────────────────┤
+│ VNPay payment       │ VNPAY_TMN_CODE, VNPAY_HASH_SECRET          │
+├─────────────────────┼────────────────────────────────────────────┤
+│ GHN shipping        │ GHN_TOKEN, GHN_SHOP_ID                     │
+├─────────────────────┼────────────────────────────────────────────┤
+│ GHTK shipping       │ GHTK_TOKEN                                 │
+├─────────────────────┼────────────────────────────────────────────┤
+│ AI Chatbot (Claude) │ ANTHROPIC_API_KEY                          │
+├─────────────────────┼────────────────────────────────────────────┤
+│ Google Login        │ GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET     │
+├─────────────────────┼────────────────────────────────────────────┤
+│ Facebook Login      │ FACEBOOK_CLIENT_ID, FACEBOOK_CLIENT_SECRET │
+├─────────────────────┼────────────────────────────────────────────┤
+│ SMS OTP (thật)      │ SMS_DRIVER=api, SMS_API_KEY                │ 
+└─────────────────────┴────────────────────────────────────────────┘
+Không có credentials → hệ thống tự động dùng mock/adapter, ứng dụng vẫn chạy bình thường.
+---
+Kiểm tra cài đặt PHP extensions
+php -m | grep -E "pdo|sqlite|mbstring|openssl|tokenizer|xml|ctype|fileinfo|curl|zip"
+Nếu thiếu extension nào trên Windows:
+1. Mở php.ini (php --ini để tìm đường dẫn)
+2. Bỏ dấu ; trước extension=tên_extension
+3. Khởi động lại terminal
